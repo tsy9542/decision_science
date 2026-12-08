@@ -6,17 +6,17 @@
 
 ## 1. 資料、符號與時間順序
 
-| 名詞 | 英文或符號 | 在這份專案的意思 |
+| 名詞 | 符號 | 在這份專案的意思 |
 |:--|:--|:--|
-| 庫存單位／品項 | Stock Keeping Unit（SKU），索引 $i$ | 一種可獨立辨識、管理的商品規格。 |
-| 配送中心 | Distribution Center（DC），索引 $j$ | 商品的儲存與出貨據點。同一 SKU 在不同 DC 分成不同配對。 |
-| 售價級別 | Average Selling Price category（ASP category） | 商品的售價分類。題目用等級另行換算成本權重。 |
+| 庫存單位／品項（Stock Keeping Unit, SKU） | $i$ | 一種可獨立辨識、管理的商品規格。 |
+| 配送中心（Distribution Center, DC） | $j$ | 商品的儲存與出貨據點。同一 SKU 在不同 DC 分成不同配對。 |
+| 售價級別（Average Selling Price category, ASP category） | — | 商品的售價分類。題目用等級另行換算成本權重。 |
 | Intel 原始需求預測 | $F_{ijt}$ | 資料中提供的原始預測。週初可以看當週與次週的值。 |
 | 實際需求 | $D_{ijt}$ | 以當週實際客戶訂單作為需求的代理。 |
-| 特徵向量 | Feature vector，$X_{ijt}$ | 下單當下可見的一組訊號，如前四週平均需求、品項年齡。 |
-| 模型點預測 | Point forecast，$\widehat D_{ij,t+h\mid t}$ | 第 $t$ 週週初，對第 $t+h$ 週需求估出的一個數字。 |
-| 需求走勢 | Demand trajectory，$D_{ijt}^{(m)}$ | 第 $m$ 個模擬情境的逐週需求。上標 $(m)$ 是情境編號。 |
-| 基準配對集合 | Benchmark portfolio，$\mathcal P$ | 題目指定共同評估的 SKU–DC 配對。資料有 86 個 SKU、5 個 DC、187 週、26,114 筆原始紀錄。整合版篩出 32 組配對。 |
+| 特徵向量（Feature vector） | $X_{ijt}$ | 下單當下可見的一組訊號，如前四週平均需求、品項年齡。 |
+| 模型點預測（Point forecast） | $\widehat D_{ij,t+h\mid t}$ | 第 $t$ 週週初，對第 $t+h$ 週需求估出的一個數字。 |
+| 需求走勢（Demand trajectory） | $D_{ijt}^{(m)}$ | 第 $m$ 個模擬情境的逐週需求。上標 $(m)$ 是情境編號。 |
+| 基準配對集合（Benchmark portfolio） | $\mathcal{P}$ | 題目指定共同評估的 SKU–DC 配對。資料有 86 個 SKU、5 個 DC、187 週、26,114 筆原始紀錄。整合版篩出 32 組配對。 |
 
 | 時段 | 題目要求與整合版的用法 |
 |:--|:--|
@@ -34,18 +34,18 @@
 
 ### 2.1 一週內怎麼運作？
 
-| 名詞 | 英文或符號 | 白話定義 |
+| 名詞 | 符號 | 白話定義 |
 |:--|:--|:--|
-| 定期盤點 | Periodic review | 本題每週固定檢查一次庫存，決定是否訂購。 |
-| 補貨前置時間 | Replenishment lead time，$L=1$ | 本週下單，下週週初到貨。 |
-| 現有庫存 | On-hand inventory，$I_t$ | 在本題的記法中，這是第 $t$ 週收貨**前**的件數。 |
-| 到貨量 | Arrivals，$A_t=q_{t-1}$ | 上週下的單，這週週初到貨。 |
-| 庫存位置 | Inventory position，$IP_t=I_t+A_t$ | 題目用週初收貨後的可用件數做決策。一般庫存模型可能另包含在途或欠交，這裡依本題時序定義。 |
-| 再訂購點 | Reorder point，$s_t$ | 庫存位置等於或低於此值時觸發補貨。 |
-| 訂購上限 | Order-up-to level，$S_t$ | 一旦觸發，就以 $S_t-IP_t$ 計算新訂單件數。 |
-| 訂購量 | Order quantity，$q_t$ | 第 $t$ 週下的單，第 $t+1$ 週才能用來供貨。 |
-| 失銷 | Lost sales，$U_t$ | 本週沒有庫存可滿足的需求。未滿足的件數於當週結算。 |
-| 欠交／延後交貨 | Backorder | 欠交量留待將來交貨的另一種系統設定。本題採失銷。 |
+| 定期盤點（Periodic review） | — | 本題每週固定檢查一次庫存，決定是否訂購。 |
+| 補貨前置時間（Replenishment lead time） | $L=1$ | 本週下單，下週週初到貨。 |
+| 現有庫存（On-hand inventory） | $I_t$ | 在本題的記法中，這是第 $t$ 週收貨**前**的件數。 |
+| 到貨量（Arrivals） | $A_t=q_{t-1}$ | 上週下的單，這週週初到貨。 |
+| 庫存位置（Inventory position） | $IP_t=I_t+A_t$ | 題目用週初收貨後的可用件數做決策。一般庫存模型可能另包含在途或欠交，這裡依本題時序定義。 |
+| 再訂購點（Reorder point） | $s_t$ | 庫存位置等於或低於此值時觸發補貨。 |
+| 訂購上限（Order-up-to level） | $S_t$ | 一旦觸發，就以 $S_t-IP_t$ 計算新訂單件數。 |
+| 訂購量（Order quantity） | $q_t$ | 第 $t$ 週下的單，第 $t+1$ 週才能用來供貨。 |
+| 失銷（Lost sales） | $U_t$ | 本週沒有庫存可滿足的需求。未滿足的件數於當週結算。 |
+| 欠交／延後交貨（Backorder） | — | 欠交量留待將來交貨的另一種系統設定。本題採失銷。 |
 
 以下省略商品與配送中心索引。依序**到貨 → 看庫存 → 下單 → 需求發生 → 結算**：
 
@@ -64,20 +64,20 @@ $(x)^+=\max(x,0)$。實際滿足的件數為 $\min(D_t,IP_t)=D_t-U_t$。評估�
 ### 2.2 三種成本
 
 $$
-C_{ijt}=K\mathbf 1(q_{ijt}>0)+h_iI_{ij,t+1}+b_iU_{ijt},\qquad
+C_{ijt}=K\mathbf{1}(q_{ijt}>0)+h_iI_{ij,t+1}+b_iU_{ijt},\qquad
 K=500,\quad h_i=v_i,\quad b_i=10v_i,\quad v_i=1.15^{ASP_i-1}.
 $$
 
-- **固定訂購成本（fixed ordering cost）**。下正數件數的訂單就收一次 500。$\mathbf 1(\cdot)$ 是指示函數，條件成立等於 1。
+- **固定訂購成本（fixed ordering cost）**。下正數件數的訂單就收一次 500。 $\mathbf{1}(\cdot)$ 是指示函數，條件成立等於 1。
 - **持有成本（holding cost）**。以週末庫存件數乘上每件成本 $h_i$。
 - **缺貨成本（shortage cost）**。以當週失銷件數乘上每件成本 $b_i$。
-- 每個 ASP 級別差一級，成本權重乘上 1.15。題目使用假想成本單位。$b_i$ 是每件缺貨成本，Policy A 的共用係數 $b$ 代表另一件事。
+- 每個 ASP 級別差一級，成本權重乘上 1.15。題目使用假想成本單位。 $b_i$ 是每件缺貨成本，Policy A 的共用係數 $b$ 代表另一件事。
 
-**手算例子。** 週初原有 40 件，收到 20 件，$IP_t=60$。若 $s=70$、$S=150$，本週下單 90 件。實際需求是 75 件時，當週滿足 60 件、失銷 15 件、週末剩 0 件。若 $ASP=3$，$v_i=1.3225$，本週成本為 $500+15\times13.225=698.375$。新下單的 90 件下週才到。
+**手算例子。** 週初原有 40 件，收到 20 件， $IP_t=60$。若 $s=70$、 $S=150$，本週下單 90 件。實際需求是 75 件時，當週滿足 60 件、失銷 15 件、週末剩 0 件。若 $ASP=3$， $v_i=1.3225$，本週成本為 $500+15\times13.225=698.375$。新下單的 90 件下週才到。
 
 **起始庫存（initial inventory）** 取開始前四個日曆週的實際需求平均，並假設起始在途訂單為 0。正式測試第 131 週的初始庫存因此取第 127–130 週平均。所有政策使用相同起點。
 
-參考：[期末專案題目，第 1、3、5 頁](https://chatgpt.com/library?file_id=libfile_7c4846ddf0208191823c7cc8b72ec2c4&account_id=personal) · [Legrain & Patrick，Bank of Canada 的每週 $(s,S)$](https://doi.org/10.1287/inte.2021.1089)
+參考：[期末專案題目，第 1、3、5 頁](https://chatgpt.com/library?file_id=libfile_7c4846ddf0208191823c7cc8b72ec2c4&account_id=personal) · [Legrain & Patrick，Bank of Canada 的每週 (s, S) 政策](https://doi.org/10.1287/inte.2021.1089)
 
 ## 3. Part I｜特徵工程與預測誤差分配
 
@@ -93,14 +93,14 @@ $$
 
 | 特徵類別 | 白話與整合版例子 |
 |:--|:--|
-| 需求水準與波動（demand level and volatility） | $m_{4,t}$ 看近期賣多少，$\sigma_{4,t}$ 看週間變化多大。相對波動還可用 $\sigma_{4,t}/(m_{4,t}+100)$。 |
+| 需求水準與波動（demand level and volatility） | $m_{4,t}$ 看近期賣多少， $\sigma_{4,t}$ 看週間變化多大。相對波動還可用 $\sigma_{4,t}/(m_{4,t}+100)$。 |
 | 需求成長（demand growth） | 比較最近兩週的平均和再前兩週的平均。相對成長可用兩者差額除以前一段平均加 100。 |
 | Intel 預測偏誤（forecast bias） | 看歷史上 Intel 偏高估還是低估。整合版另算近期需求均值加 100，除以近期 Intel 預測均值加 100，再作數值轉換。 |
 | 產品生命週期（product life cycle） | 用首次出現週當上市代理，算商品年齡、同 DC 的世代年齡。 |
 | 相關與後繼品（related products and successors） | 整合版以同 DC、同系列、世代加一辨認直接後繼品。可得到上市狀態、相關品項預測量、累積需求及近期需求占比。累積實際需求只到 $t-1$。 |
 | 固定與類別特徵（static and categorical features） | ASP 級別、世代、成本權重，或把 DC 轉成對應的 0/1 欄位（one-hot encoding）。 |
 
-**數值處理。** 大量級非負值用 $\log(1+x)$；有正負號的成長與偏誤用 $\operatorname{sgn}(x)\log(1+|x|)$；標準化（standardization）用 $z=(x-\bar x_{\mathrm{train}})/\sigma_{\mathrm{train}}$。整合版的 C 再將標準化特徵截在 $[-3,3]$，控制極端輸入的影響。對數轉換用於整理特徵，情境生成仍用加法誤差。
+**數值處理。** 大量級非負值用 $\log(1+x)$；有正負號的成長與偏誤用 $\mathrm{sgn}(x)\log(1+|x|)$；標準化（standardization）用 $z=(x-\bar x_{\mathrm{train}})/\sigma_{\mathrm{train}}$。整合版的 C 再將標準化特徵截在 $[-3,3]$，控制極端輸入的影響。對數轉換用於整理特徵，情境生成仍用加法誤差。
 
 ### 3.2 加法誤差與條件分配
 
@@ -129,15 +129,15 @@ r_k=\varepsilon_k-X_k^\top\widehat\eta,\qquad
 \widehat\gamma=\arg\min_\gamma\sum_k\bigl[r_k^2-\exp(X_k^\top\gamma)\bigr]^2.
 $$
 
-這個**非線性最小平方法（nonlinear least squares, NLS）**用平方殘差 $r_k^2$ 當變異數的依據。指數使估計的變異數為正。用平方根才得到標準差：
+這個**非線性最小平方法**（nonlinear least squares, NLS）用平方殘差 $r_k^2$ 當變異數的依據。指數使估計的變異數為正。用平方根才得到標準差：
 
 $$
 \widehat\sigma^2(X)=\exp(X^\top\widehat\gamma),\qquad
 \widehat\sigma(X)=\sqrt{\widehat\sigma^2(X)},\qquad
-\varepsilon^{(m)}\sim\mathcal N\bigl(\widehat\mu(X),\widehat\sigma^2(X)\bigr).
+\varepsilon^{(m)}\sim\mathcal{N}\bigl(\widehat\mu(X),\widehat\sigma^2(X)\bigr).
 $$
 
-$\mathcal N$ 的第二個參數在數學表示中是**變異數**。整合版另對平方殘差縮放尺度，並採用正則化和一小組變異數特徵。本題的情境採加法誤差，先抽誤差再加回 Intel 預測，並用 0 作下限。
+$\mathcal{N}$ 的第二個參數在數學表示中是**變異數**。整合版另對平方殘差縮放尺度，並採用正則化和一小組變異數特徵。本題的情境採加法誤差，先抽誤差再加回 Intel 預測，並用 0 作下限。
 
 參考：[期末專案題目，第 2 頁](https://chatgpt.com/library?file_id=libfile_7c4846ddf0208191823c7cc8b72ec2c4&account_id=personal) · [scikit-learn 迴歸樹](https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeRegressor.html)
 
@@ -153,12 +153,12 @@ $$
 
 | 成分 | 白話與例子 |
 |:--|:--|
-| 趨勢（trend），$g(t)$ | 長期方向，如商品上市後成長，接著進入平穩或衰退。 |
+| 趨勢（trend）， $g(t)$ | 長期方向，如商品上市後成長，接著進入平穩或衰退。 |
 | 轉折點（changepoint） | 趨勢可改變斜率的時點。分段線性趨勢可以描述先快速上升、再趨緩。 |
-| 季節性（seasonality），$s_{\mathrm{season}}(t)$ | 重複出現的週期，如每年年底訂單較高。此處的 $s$ 指季節成分。 |
-| 節日或事件效果（holiday or event effect），$h_{\mathrm{event}}(t)$ | 已知日期附近的短期影響，如促銷或假期。 |
-| 外部迴歸變數（external regressor），$z_t$ | 時間以外的已知輸入。這個專案可用 Intel 預測。要預測下一週，就要有下一週外部變數的可用值。 |
-| 模型殘差（residual），$e_t$ | Prophet 模型尚未解釋的差距。Part I 的 $\varepsilon$ 另外定義為相對於 Intel 原始預測的誤差。 |
+| 季節性（seasonality）， $s_{\mathrm{season}}(t)$ | 重複出現的週期，如每年年底訂單較高。此處的 $s$ 指季節成分。 |
+| 節日或事件效果（holiday or event effect）， $h_{\mathrm{event}}(t)$ | 已知日期附近的短期影響，如促銷或假期。 |
+| 外部迴歸變數（external regressor）， $z_t$ | 時間以外的已知輸入。這個專案可用 Intel 預測。要預測下一週，就要有下一週外部變數的可用值。 |
+| 模型殘差（residual）， $e_t$ | Prophet 模型尚未解釋的差距。Part I 的 $\varepsilon$ 另外定義為相對於 Intel 原始預測的誤差。 |
 
 ### 4.2 Prophet 在 Policy B 的角色
 
@@ -178,11 +178,11 @@ $$
 
 ### 4.3 Ridge、LASSO 與正則化（regularization）
 
-若 $\hat y_k=\beta_0+x_k^\top\beta$，普通最小平方法最小化 $\sum_k(y_k-\hat y_k)^2$。**脊迴歸（Ridge regression，L2）**在誤差平方和加上 $\lambda\sum_j\beta_j^2$，抑制係數過大。**LASSO（L1 正則化）**則加上 $\lambda\sum_j|\beta_j|$，部分係數可能縮到 0。題目允許在誤差模型使用正則化，整合版另用 Ridge 做 B 的預測引擎對照。
+若 $\hat y_k=\beta_0+x_k^\top\beta$，普通最小平方法最小化 $\sum_k(y_k-\hat y_k)^2$。**脊迴歸**（Ridge regression，L2）在誤差平方和加上 $\lambda\sum_j\beta_j^2$，抑制係數過大。**LASSO**（L1 正則化）則加上 $\lambda\sum_j|\beta_j|$，部分係數可能縮到 0。題目允許在誤差模型使用正則化，整合版另用 Ridge 做 B 的預測引擎對照。
 
 ### 4.4 預測要怎麼評分？
 
-令 $e_k=\widehat y_k-y_k$，$n$ 為驗證筆數。這裡偏差的方向為「模型預測減實際」，和前面 Intel 的誤差定義方向相反。
+令 $e_k=\widehat y_k-y_k$， $n$ 為驗證筆數。這裡偏差的方向為「模型預測減實際」，和前面 Intel 的誤差定義方向相反。
 
 $$
 \mathrm{MAE}=\frac1n\sum_k|e_k|,\qquad
@@ -212,23 +212,43 @@ $$
 
 ## 5. Part II｜三種補貨政策與係數
 
-三種政策共用第 2 節的下單規則。差別在於各週的 $s$、$S$ 如何產生。
+三種政策共用第 2 節的下單規則。差別在於各週的 $s$、 $S$ 如何產生。
 
-| 政策 | 題目示例的門檻公式 | 要學的補貨係數 |
+| 政策 | 門檻依據 | 要學的補貨係數 |
 |:--|:--|:--|
-| **A 靜態政策（static policy）** | $s_{ij}=aM_{ij},\quad S_{ij}=bM_{ij},\quad 0\le a\le b$。$M_{ij}$ 是回放開始前該配對的平均週需求。 | $a,b$，兩個共用倍率。 |
-| **B 預測式自適應政策（forecast-based adaptive policy）** | $s_{ijt}=e^c\widehat\mu_{ijt},\quad S_{ijt}=s_{ijt}+e^d\widehat\mu_{ijt}$。$\widehat\mu_{ijt}$ 是週初得出的當週與下週預測和。 | $c,d$。$e^c$ 控制何時觸發，$e^d$ 控制 $S-s$ 的倍率。 |
-| **C 特徵式自適應政策（feature-based parametric adaptive policy）** | $s_{ijt}=\exp(X_{ijt}^\top\alpha),\quad S_{ijt}=s_{ijt}+\exp(X_{ijt}^\top\beta)$。這裡的 $X$ 是選出的特徵，包含截距。 | $\alpha,\beta$，可分別學每項特徵對觸發點和補貨間距的影響。 |
+| **A 靜態政策**（static policy） | 配對的歷史平均週需求 | $a,b$，兩個共用倍率。 |
+| **B 預測式自適應政策**（forecast-based adaptive policy） | 週初得出的當週與下週預測和 | $c,d$，分別控制再訂購點和補貨間距。 |
+| **C 特徵式自適應政策**（feature-based parametric adaptive policy） | 週初已知的特徵，例如近期需求、波動與商品年齡 | $\alpha,\beta$，分別控制各特徵對再訂購點與補貨間距的影響。 |
 
 ### 5.1 A 的「固定」是什麼意思？
+
+$$
+s_{ij}=aM_{ij},\qquad S_{ij}=bM_{ij},\qquad 0\le a\le b.
+$$
+
+$M_{ij}$ 是回放開始前該配對的歷史平均週需求。
 
 每個配對可以有自己的 $M_{ij}$ 和門檻。例如兩組 SKU 的平均週需求分別是 100 和 200 件，共用 $a=1.5,b=3$ 時，門檻分別是 $(150,300)$ 與 $(300,600)$。同一組在同一評估期間的門檻維持固定。整合版在校準計算 $M_{ij}$ 時用第 1–100 週的可用歷史，最後測試用第 1–130 週的可用歷史。兩種校準法學出的 $a,b$ 在測試期間各自凍結。
 
 ### 5.2 B 的「預測驅動」是什麼意思？
 
-如果兩週預測和是 270 件、$e^c=0.8$、$e^d=0.5$，則 $s=216$、$S=351$。下一週得到不同的預測量時，門檻會變動，倍率仍一樣。兩週視野呼應**一週前置時間加上每週一次的檢查頻率**。政策會在庫存已低於門檻時下單，當週需求仍受現有庫存限制。
+$$
+s_{ijt}=e^c\widehat\mu_{ijt},\qquad
+S_{ijt}=s_{ijt}+e^d\widehat\mu_{ijt}.
+$$
+
+$\widehat\mu_{ijt}$ 是當週與下週預測和。 $e^c$ 控制再訂購點的倍率， $e^d$ 控制間距 $S-s$ 的倍率。
+
+如果兩週預測和是 270 件、 $e^c=0.8$、 $e^d=0.5$，則 $s=216$、 $S=351$。下一週得到不同的預測量時，門檻會變動，倍率仍一樣。兩週視野呼應**一週前置時間加上每週一次的檢查頻率**。政策會在庫存等於或低於門檻時下單，當週需求仍受現有庫存限制。
 
 ### 5.3 C 的「直接用特徵」是什麼意思？
+
+$$
+s_{ijt}=\exp(X_{ijt}^{\top}\alpha),\qquad
+S_{ijt}=s_{ijt}+\exp(X_{ijt}^{\top}\beta).
+$$
+
+式中的 $X_{ijt}$ 是所選特徵，包含截距。
 
 同一組近期需求訊號，可以對 $s$ 和 $S-s$ 有不同影響。例如需求開始轉強時，模型可以學到提高下單觸發點；在需求更不穩定時，也可能學到改變一筆訂單要補的間距。係數要靠回放中的總成本學習，符號及大小本身只描述這組已配適規則的反應。
 
@@ -238,7 +258,7 @@ $$
 
 整合版讓各商品與 DC 共用一組門檻係數，讓樣本少的配對也能和其他產品一起學習。題目也允許按配送中心各學一組，但每組仍跨多個商品，EMP 和 MC 的共用方式一致。B 的需求預測模型可以逐配對估計，隨後用於門檻的 $c,d$ 仍共用。
 
-在 A 可用 $a=\exp(\theta_1)$、$b=a+\exp(\theta_2)$ 確保門檻次序。B 的非負預測與正倍率保證 $0\le s_t\le S_t$，兩週預測為零時門檻可相同。C 用指數保證 $s_t>0$，並以正值加出 $S_t-s_t$。
+在 A 可用 $a=\exp(\theta_1)$、 $b=a+\exp(\theta_2)$ 確保門檻次序。B 的非負預測與正倍率保證 $0\le s_t\le S_t$，兩週預測為零時門檻可相同。C 用指數保證 $s_t>0$，並以正值加出 $S_t-s_t$。
 
 參考：[期末專案題目，第 3 頁](https://chatgpt.com/library?file_id=libfile_7c4846ddf0208191823c7cc8b72ec2c4&account_id=personal) · [整合版 Notebook，Part II 與 Part IV 特徵比較](https://chatgpt.com/library?file_id=libfile_a8bd3b6603448191986851eb64fb3577&account_id=personal)
 
@@ -246,7 +266,7 @@ $$
 
 ### 6.1 兩種校準方式
 
-**校準（calibration）**在這一部分指用庫存成本找政策的係數。整合版的目標在開發期第 101–130 週計算。設 $\mathcal T$ 是這段回放週次，$\theta$ 代表某政策的共用係數，$\mathcal P$ 是基準配對。
+**校準**（calibration）在這一部分指用庫存成本找政策的係數。整合版的目標在開發期第 101–130 週計算。設 $\mathcal{T}$ 是這段回放週次， $\theta$ 代表某政策的共用係數， $\mathcal{P}$ 是基準配對。
 
 | 名稱 | 白話 | 目標 |
 |:--|:--|:--|
@@ -255,13 +275,13 @@ $$
 
 $$
 \widehat\theta_{\mathrm{EMP}}
-=\arg\min_\theta \sum_{t\in\mathcal T}\sum_{(i,j)\in\mathcal P} C_{ijt}(\theta;D),
+=\arg\min_\theta \sum_{t\in\mathcal{T}}\sum_{(i,j)\in\mathcal{P}} C_{ijt}(\theta;D),
 $$
 
 $$
 \widehat\theta_{\mathrm{MC}}
 =\arg\min_\theta \frac1M\sum_{m=1}^{M}
-\sum_{t\in\mathcal T}\sum_{(i,j)\in\mathcal P} C_{ijt}(\theta;D^{(m)}).
+\sum_{t\in\mathcal{T}}\sum_{(i,j)\in\mathcal{P}} C_{ijt}(\theta;D^{(m)}).
 $$
 
 $\arg\min$ 問的是「哪一組參數得到最低值」。兩邊的資料來源不同，校準成本的絕對值不適合直接互相比高低。最後把各自選出的 $\widehat\theta$ 放在同一段實際需求上，才是可比較的測試績效。
@@ -275,11 +295,11 @@ $\arg\min$ 問的是「哪一組參數得到最低值」。兩邊的資料來源
 
 **直覺例子。** 模擬第 101 週之前，兩條路徑都用第 97–100 週實際訂單來初始化。若兩條路徑第 101 週分別抽到 30 和 100 件，那麼第 102 週的四週均值自然不同。同一份 Intel 預測可以產生不同的 $X_{102}^{(m)}$ 和之後的需求走勢。
 
-**共同亂數（common random numbers, CRN）**是先產生固定情境，再讓不同候選係數用同一批路徑比較。如此可把成本差異比較集中在政策本身。整合版主規格用 100 條樹模型路徑，另以 100 條異質變異數常態路徑做敏感度分析。
+**共同亂數**（common random numbers, CRN）是先產生固定情境，再讓不同候選係數用同一批路徑比較。如此可把成本差異比較集中在政策本身。整合版主規格用 100 條樹模型路徑，另以 100 條異質變異數常態路徑做敏感度分析。
 
 ### 6.3 為何採無導數搜尋？
 
-**無導數搜尋（derivative-free search）**直接比較候選參數的模擬成本。庫存位置一跨過 $s_t$，下單狀態就可能改變。固定訂購成本與跨週庫存狀態也會造成不平滑的目標，因此可採用題目列出的 Hooke–Jeeves、Nelder–Mead、網格搜尋（grid search）等方法。
+**無導數搜尋**（derivative-free search）直接比較候選參數的模擬成本。庫存位置一跨過 $s_t$，下單狀態就可能改變。固定訂購成本與跨週庫存狀態也會造成不平滑的目標，因此可採用題目列出的 Hooke–Jeeves、Nelder–Mead、網格搜尋（grid search）等方法。
 
 整合版先用 **128 個 Sobol 候選**涵蓋搜尋空間，再從較佳候選做**圖樣搜尋（pattern search）**，以座標方向試走。這份實作每次校準固定評估 **1,024 次目標函數**。有限預算能交代比較條件，找到的是本次搜尋到的較佳係數，最終仍看樣本外表現。
 
@@ -289,7 +309,7 @@ $\arg\min$ 問的是「哪一組參數得到最低值」。兩邊的資料來源
 
 ## 7. Part IV｜績效指標與成果解讀
 
-六個版本是 **A–EMP、A–MC、B–EMP、B–MC、C–EMP、C–MC**，都用第 131–187 週實際需求測試。下面的求和涵蓋所有基準配對與測試週，$T=57$。週末庫存指需求發生後剩下的量。
+六個版本是 **A–EMP、A–MC、B–EMP、B–MC、C–EMP、C–MC**，都用第 131–187 週實際需求測試。下面的求和涵蓋所有基準配對與測試週， $T=57$。週末庫存指需求發生後剩下的量。
 
 | 績效指標 | 定義與用途 |
 |:--|:--|
@@ -301,13 +321,13 @@ $\arg\min$ 問的是「哪一組參數得到最低值」。兩邊的資料來源
 | 成本節省率（cost savings） | B 或 C 的成本要和**同一種校準方式**的 A 比。例如 C–MC 跟 A–MC 比。 |
 
 $$
-\mathrm{Fill\ rate}=1-\frac{\sum_{(i,j)\in\mathcal P,t}U_{ijt}}{\sum_{(i,j)\in\mathcal P,t}D_{ijt}},
+\mathrm{Fill\ rate}=1-\frac{\sum_{(i,j)\in\mathcal{P},t}U_{ijt}}{\sum_{(i,j)\in\mathcal{P},t}D_{ijt}},
 \qquad
 \mathrm{Saving}(p,k)=\frac{C_{A,k}-C_{p,k}}{C_{A,k}}\times100\%,
 \quad k\in\{\mathrm{EMP},\mathrm{MC}\}.
 $$
 
-**滿足率的例子。** 一週需求 100 件、失銷 20 件，另一週需求 10 件且全部滿足。兩週合計滿足率是 $(80+10)/(100+10)=81.82\%$。單週滿足率的簡單平均則是 $(80\%+100\%)/2=90\%$，它給兩週相同權重。整合版主表採總件數加權值。**週期服務水準（cycle service level）**通常是補貨週期內完全未缺貨的機率。需求滿足率則計算件數比例。
+**滿足率的例子。** 一週需求 100 件、失銷 20 件，另一週需求 10 件且全部滿足。兩週合計滿足率是 $(80+10)/(100+10)=81.82\%$。單週滿足率的簡單平均則是 $(80\%+100\%)/2=90\%$，它給兩週相同權重。整合版主表採總件數加權值。**週期服務水準**（cycle service level）通常是補貨週期內完全未缺貨的機率。需求滿足率則計算件數比例。
 
 ### 怎麼讀整合版現有結果？
 
@@ -329,7 +349,7 @@ $$
 
 ### 報童模型的臨界分位數為什麼容易搞混？
 
-**單期報童模型（single-period newsvendor model）**在只做一次訂購的設定下，平衡少訂一件的成本 $C_u$ 和多訂一件的成本 $C_o$。典型公式為：
+**單期報童模型**（single-period newsvendor model）在只做一次訂購的設定下，平衡少訂一件的成本 $C_u$ 和多訂一件的成本 $C_o$。典型公式為：
 
 $$
 F_D(Q^*)=\frac{C_u}{C_u+C_o}.
@@ -351,4 +371,4 @@ $$
 | **6. 預測 MAE 最低是否就會讓補貨成本最低？** | MAE 量的是平均差幾件。庫存成本還包括何時下單、剩多少貨、少出幾件，以及不同 SKU 的成本權重。 |
 | **7. 報告可以只說 C–MC 最好嗎？** | 可以具體說它是主表中成本最低的版本，再補上和 A–MC 相比的滿足率及成本構成。 |
 
-**速記**　$F$ 是 Intel 原始預測，$D$ 是實際訂單，$X$ 是下單前可知資訊。$s$ 決定**何時訂**，$S$ 決定**觸發後補到哪**。Prophet 是 B 的可用預測引擎；EMP 和 MC 是校準方式。第 131–187 週則用同一份實際需求比較成本和服務。
+**速記** $F$ 是 Intel 原始預測， $D$ 是實際訂單， $X$ 是下單前可知資訊。 $s$ 決定**何時訂**， $S$ 決定**觸發後補到哪**。Prophet 是 B 的可用預測引擎；EMP 和 MC 是校準方式。第 131–187 週則用同一份實際需求比較成本和服務。
